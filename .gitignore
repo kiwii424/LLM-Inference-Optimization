@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+venvs/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+
+CLAUDE.md
+STATUS.md
+env/PREFLIGHT.md
+
+# Model weights and local datasets are never committed
+models/
+*.safetensors
+*.gguf
+
+# Raw profiler databases are large; trimmed reports ARE committed
+*.sqlite
+
+

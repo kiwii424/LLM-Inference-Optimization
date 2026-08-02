@@ -1,0 +1,12 @@
+# hf-stack venv: transformers + bitsandbytes quantization ladder.
+# VERSIONS ARE PINNED AT POD PREFLIGHT. Do not add version numbers on a
+# machine that cannot run this stack; after install, pip freeze goes to
+# env/lockfiles/ and that file is committed.
+torch
+transformers
+accelerate
+bitsandbytes
+pandas
+scikit-learn
+pyyaml
+jsonschema

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmperf"
+version = "0.1.0"
+description = "LLM inference performance lab: CUDA attention kernel ladder and a Llama-3.2-1B optimization logbook"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "pyyaml",
+    "jsonschema",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "torch",
+    "transformers",
+    "matplotlib",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "cuda: requires a CUDA device (skipped on machines without one)",
+    "local_data: requires the pathology MCQA csv present on this machine",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
