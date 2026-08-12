@@ -1,6 +1,6 @@
 # vllm-stack venv: isolated because vLLM pins its own torch.
-# VERSIONS ARE PINNED AT POD PREFLIGHT. Do not guess versions; after install,
-# pip freeze goes to env/lockfiles/ and that file is committed.
+# Versions are pinned on the pod at preflight; pip freeze after install goes
+# to env/lockfiles/ and that file is committed.
 vllm
 pandas
 scikit-learn

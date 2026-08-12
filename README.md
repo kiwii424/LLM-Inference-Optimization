@@ -1,96 +1,70 @@
 # LLM-Inference-Optimization
 
-Two GPU performance projects in one repo: a CUDA attention kernel written from
-scratch and optimized step by step toward FlashAttention, and a benchmark
-logbook for Llama-3.2-1B inference covering quantization, batching, and
-speculative decoding, with answer accuracy measured at every step.
+Two GPU performance projects in one repo: a CUDA attention kernel taken from a naive baseline up to a FlashAttention-style kernel, and a planned Llama-3.2-1B inference logbook that measures answer accuracy alongside every speed number.
 
-Follow-up to [Applied-Parallel-Programming](https://github.com/kiwii424/Applied-Parallel-Programming):
-the same measure-first workflow, applied to attention kernels and LLM serving.
+Follow-up to [Applied-Parallel-Programming](https://github.com/kiwii424/Applied-Parallel-Programming): the same measure-first workflow, applied to attention kernels and LLM serving.
 
-The fastest path to review this repo is:
+## Status
 
-1. [Report](report/REPORT.md)
-2. [Route A: attention kernel ladder](#route-a)
-3. [Route B: Llama-3.2-1B inference logbook](#route-b)
+The kernels are written and reviewed but **not compiled yet**. I wrote them on a Mac with no CUDA, so the first build, the first correctness run, and every measurement happen on a rented GPU pod. Nothing in this repo claims a number it has not measured, which is why every Outcome below still says TBD.
+
+Done: the seven-version attention kernel ladder. Next: the benchmark harness, then pod time.
+
+The fastest path to review this repo is [kernels/attention](kernels/attention), which holds the ladder and the reasoning behind each version.
 
 ## What This Repo Demonstrates
 
-- LLM inference behavior: prefill vs decode on the roofline, KV-cache memory
-  accounting for GQA models, and where batching and speculative decoding stop
-  paying off
-- CUDA kernel work: kernel fusion, shared-memory tiling, online softmax,
-  vectorized and asynchronous loads, warp-level reductions, tensor cores
-- Measurement practice: warmup, L2 flush between trials, p50/p99, thermal
-  flags, paired bootstrap CIs for accuracy deltas, and a checker that ties
-  every number in this README to a committed artifact under `results/`
+- CUDA kernel work: kernel fusion, shared-memory tiling, online softmax, vectorized and asynchronous loads, warp-level reductions, tensor cores
+- LLM inference behavior: prefill vs decode on the roofline, KV-cache memory accounting for GQA models, and where batching and speculative decoding stop paying off
+- Measurement discipline: warmup, L2 flush between trials, p50 and p99 rather than averages, thermal flagging, and paired confidence intervals on accuracy deltas so a quantization difference is not read as real when it is noise
 
 ## Summary
 
 | Route | Problem | What I built | Outcome |
 | ----- | ------- | ------------ | ------- |
-| [Route A](#route-a) | A naive attention kernel spends its time moving the score matrix through HBM, not on math | Seven kernel versions, one bottleneck fixed per version, checked against a PyTorch fp64 reference and timed against torch SDPA and FlashAttention-2 | TBD (pending GPU) |
-| [Route B](#route-b) | Quantization, batching, and speculative decoding change latency, VRAM, and answer quality at the same time | A benchmark harness with two isolated stacks, a 900-question pathology MCQA check at every quantization level, KV-cache accounting, and speculative decoding swept until it stops helping | TBD (pending GPU) |
+| [Route A](#route-a) | A naive attention kernel writes the S = QK^T matrix to HBM and reads it back, so runtime tracks memory traffic instead of math | Seven kernel versions, one bottleneck fixed per version. Written, not yet compiled or measured | TBD (pending GPU) |
+| [Route B](#route-b) | Every serving optimization moves latency and VRAM; whether it also moves answer quality is rarely reported | Not written yet. Planned: two isolated stacks, a 900-question MCQA accuracy check at each quantization level, KV-cache predicted vs measured, and a speculative-decoding sweep | TBD (pending GPU) |
 
 <a id="route-a"></a>
 
 ## Route A: Attention Kernel Ladder
 
-- Problem: a naive CUDA attention kernel writes S = QK^T to HBM and reads it
-  back, so runtime scales with memory traffic rather than compute.
-- Built: TBD at C1. Seven versions, v0 naive to v6 tensor cores, each fixing
-  one named bottleneck. Correctness is checked against a PyTorch fp64
-  reference, with the tolerance tied to the error torch SDPA itself shows on
-  the same inputs.
+- Problem: a naive CUDA attention kernel writes S = QK^T to HBM and reads it back, so runtime scales with memory traffic rather than compute.
+- Built: seven versions, v0 naive to v6 tensor cores, each fixing one named bottleneck, plus a padding-off twin of v4 so the bank-conflict claim can be measured without profiler counters. Written on a Mac with no CUDA, so none of it has been compiled or run yet.
 - Outcome: TBD (pending GPU)
 - Implementation: [kernels/attention](kernels/attention)
-- Validation: TBD (pending GPU); correctness matrix, sanitizer logs, and
-  timing artifacts under [results](results)
+- Validation: none yet. The correctness matrix, compute-sanitizer logs, and timing artifacts will land under [results](results).
 
 <a id="route-b"></a>
 
 ## Route B: Llama-3.2-1B Inference Logbook
 
-- Problem: serving optimizations are usually chosen on throughput numbers
-  alone, while their accuracy cost goes unmeasured.
-- Built: TBD at C2. A harness with two isolated stacks
-  (transformers+bitsandbytes for the quantization ladder, vLLM for serving
-  performance), a 900-question pathology MCQA check at every quantization
-  level, KV-cache predicted vs measured, and speculative decoding swept
-  across batch sizes and prompt types.
+- Problem: quantization and batching are usually chosen on throughput alone, so I want the accuracy cost of each setting measured on the same 900 questions instead of assumed.
+- Built: nothing yet. Planned: a harness with two isolated stacks (transformers with bitsandbytes for the quantization ladder, vLLM for serving performance), a 900-question pathology MCQA check at every quantization level, KV-cache predicted vs measured, and a speculative-decoding sweep across batch sizes and prompt types.
 - Outcome: TBD (pending GPU)
-- Implementation: [src/llmperf](src/llmperf), [inference](inference)
-- Validation: TBD (pending GPU); result artifacts under [results](results)
+- Implementation: not written yet
+- Validation: none yet
 
 ## Traceability
 
-Every number in this README and in [report/REPORT.md](report/REPORT.md)
-carries a source tag pointing at a file under [results/](results).
-`scripts/check_traceability.py` resolves each tag during the test run and
-fails on any number that has no committed artifact behind it.
+Once measurements exist, every number in this README and in the report will carry a source tag pointing at a file under [results/](results), and a checker will fail the test run on any number with no artifact behind it. Neither the checker nor the results exist yet. The rule comes from a gap in my last CUDA repo, where the headline runtime was real but the profiler output behind it had been gitignored.
 
 ## Structure
 
 - [kernels/attention](kernels/attention): Route A CUDA sources and bindings
-- [src/llmperf](src/llmperf): shared library (reference math, timing, MCQA
-  eval, benchmark runners, artifact schema)
-- [inference](inference): one CLI per Route B experiment
-- [results](results): committed benchmark artifacts, keyed by GPU model
-- [report](report): report, figures, site generator
-- [env](env): pod setup, requirements, lockfiles
-- [docs](docs): results page (GitHub Pages) and engineering logs
+- [results](results): benchmark artifacts, keyed by GPU model (empty until the first pod session)
+- [docs](docs): results page and engineering logs
+- [env](env): pod setup and pinned requirements
+- `src/llmperf`, `inference`, `report`, `scripts`, `tests`: the benchmark harness, CLIs, report, and test suite. Not written yet.
 
 ## How to Run
 
-TBD at C2: `scripts/run_all.sh --dry-run` prints the full experiment plan;
-on a CUDA machine, `scripts/run_all.sh` reproduces every artifact.
+Not written yet. The plan is one entry point: `scripts/run_all.sh --dry-run` prints the experiment plan, and `scripts/run_all.sh` on a CUDA machine reproduces every artifact.
 
 ## Environment
 
-- Development: macOS without CUDA; the full test suite runs on CPU
-- Measurement: RunPod single-GPU pods; per-session lockfiles live in
-  [env/lockfiles](env/lockfiles), and every artifact records GPU, driver,
-  clocks, and library versions
+- Development: macOS with no CUDA, so the kernels compile for the first time on the pod
+- Measurement: RunPod single-GPU pods. Each session writes a pip freeze into [env/lockfiles](env/lockfiles), and each artifact records GPU, driver, clocks, and library versions.
 
 ## Acknowledgements
 
@@ -102,5 +76,4 @@ TBD
 
 ## Contributing
 
-This repository is a personal portfolio project, so external contributions
-are not expected.
+This repository is a personal portfolio project, so external contributions are not expected.

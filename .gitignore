@@ -17,6 +17,7 @@ venvs/
 CLAUDE.md
 STATUS.md
 env/PREFLIGHT.md
+compact_note/
 
 # Model weights and local datasets are never committed
 models/
