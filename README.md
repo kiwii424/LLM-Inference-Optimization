@@ -6,11 +6,11 @@ Follow-up to [Applied-Parallel-Programming](https://github.com/kiwii424/Applied-
 
 ## Status
 
-The kernels are written and reviewed but **not compiled yet**. I wrote them on a Mac with no CUDA, so the first build, the first correctness run, and every measurement happen on a rented GPU pod. Nothing in this repo claims a number it has not measured, which is why every Outcome below still says TBD.
+The kernels and the benchmark harness are written, and the test suite passes on CPU, but **nothing has been compiled or measured yet**. I wrote this on a Mac with no CUDA, so the first build, the first correctness run, and every number happen on a rented GPU pod. Nothing here claims a result it has not measured, which is why every Outcome below says TBD.
 
-Done: the seven-version attention kernel ladder. Next: the benchmark harness, then pod time.
+Done: the seven-version attention kernel ladder, the measurement library, and the tests that lock its behavior. Next: pod time.
 
-The fastest path to review this repo is [kernels/attention](kernels/attention), which holds the ladder and the reasoning behind each version.
+The fastest path to review this repo is [kernels/attention](kernels/attention) for the ladder and the reasoning behind each version, then [report/interview-crib.md](report/interview-crib.md) for the questions this project is built to answer.
 
 ## What This Repo Demonstrates
 
@@ -40,26 +40,42 @@ The fastest path to review this repo is [kernels/attention](kernels/attention), 
 ## Route B: Llama-3.2-1B Inference Logbook
 
 - Problem: quantization and batching are usually chosen on throughput alone, so I want the accuracy cost of each setting measured on the same 900 questions instead of assumed.
-- Built: nothing yet. Planned: a harness with two isolated stacks (transformers with bitsandbytes for the quantization ladder, vLLM for serving performance), a 900-question pathology MCQA check at every quantization level, KV-cache predicted vs measured, and a speculative-decoding sweep across batch sizes and prompt types.
+- Built: a harness with two isolated stacks (transformers with bitsandbytes for the quantization ladder, vLLM for serving performance), a 900-question pathology MCQA check at every quantization level, KV-cache predicted vs measured, and a speculative-decoding sweep across batch sizes and prompt types. Written and tested on CPU; no model has been run yet.
 - Outcome: TBD (pending GPU)
-- Implementation: not written yet
+- Implementation: [src/llmperf](src/llmperf), [inference](inference)
 - Validation: none yet
 
 ## Traceability
 
-Once measurements exist, every number in this README and in the report will carry a source tag pointing at a file under [results/](results), and a checker will fail the test run on any number with no artifact behind it. Neither the checker nor the results exist yet. The rule comes from a gap in my last CUDA repo, where the headline runtime was real but the profiler output behind it had been gitignored.
+Every number in this README and in [report/REPORT.md](report/REPORT.md) carries a source tag naming the artifact it came from:
+
+```
+p50 was 1.83 ms <!-- src: results/<gpu>/route_a/<run>/profile.yaml#metrics.p50_ms -->
+```
+
+`scripts/check_traceability.py` resolves each tag during the test run and fails on any number that disagrees with its artifact or has none. There are no tagged numbers yet, so it currently passes by having nothing to check. The rule comes from a gap in my last CUDA repo, where the headline runtime was real but the profiler output behind it had been gitignored.
 
 ## Structure
 
 - [kernels/attention](kernels/attention): Route A CUDA sources and bindings
+- [src/llmperf](src/llmperf): measurement library (reference math, tolerance policy, timing, artifacts, MCQA eval, benchmark runners)
+- [inference](inference): one CLI per experiment, each with a `--dry-run` plan
+- [scripts](scripts): one-command reproduction, plus the traceability and style gates
+- [tests](tests): the CPU test suite, including an end-to-end smoke run of the Route B pipeline
 - [results](results): benchmark artifacts, keyed by GPU model (empty until the first pod session)
+- [report](report): report, interview answers, figure and site generators
 - [docs](docs): results page and engineering logs
 - [env](env): pod setup and pinned requirements
-- `src/llmperf`, `inference`, `report`, `scripts`, `tests`: the benchmark harness, CLIs, report, and test suite. Not written yet.
 
 ## How to Run
 
-Not written yet. The plan is one entry point: `scripts/run_all.sh --dry-run` prints the experiment plan, and `scripts/run_all.sh` on a CUDA machine reproduces every artifact.
+```
+pytest                              # the full CPU suite
+bash scripts/run_all.sh --dry-run   # print the experiment plan, run nothing
+bash scripts/run_all.sh             # on a CUDA machine, reproduce every artifact
+```
+
+The MCQA dataset is not vendored here; it belongs to the fine-tuning project that first used it. Point `LLMPERF_MCQA_CSV` at the csv, or leave it unset and the loader will look in the usual place.
 
 ## Environment
 

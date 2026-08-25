@@ -2,6 +2,20 @@
 
 Problems hit during this project and how they were fixed. Newest first. Entry format: Symptom / Cause / Fix / Evidence.
 
+## yaml refuses to write torch.__version__
+
+- Symptom: the end-to-end smoke test failed at the last step with `RepresenterError: cannot represent an object, '2.11.0'` while writing a result artifact.
+- Cause: `torch.__version__` is a str subclass rather than a plain str, and `yaml.safe_dump` will not serialize subclasses. Numpy scalars in a metrics block would fail the same way.
+- Fix: artifacts are normalized to plain types before writing, so any library type that leaks into an artifact is converted rather than raising.
+- Evidence: the smoke test now writes and reads back a valid artifact; without the fix this would have surfaced on the pod after a full measurement rather than before it.
+
+## The MCQA dataset moved between sessions
+
+- Symptom: the split tests silently skipped instead of running, reporting the csv as missing.
+- Cause: two problems at once. The default path was resolved against the working directory rather than the repo, and the source project had moved from `code/Python/` to `code/AI/`.
+- Fix: the loader resolves candidate paths against the repo root and tries the known locations in order, so a move degrades to trying the next candidate. `LLMPERF_MCQA_CSV` still overrides everything.
+- Evidence: the split tests now run against the real csv and assert 9,000 rows and a 7,200/900/900 split rather than skipping.
+
 ## torch's extension build breaks __half conversions
 
 - Symptom: the tensor-core kernel used `float(half_value)` and `__half(float_value)`, which are the obvious spellings and compile fine in a standalone nvcc build.
