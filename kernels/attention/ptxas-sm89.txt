@@ -2,9 +2,9 @@ ptxas -v summary, sm_89, torch 2.8.0+cu128 nvcc 12.8.93, git eb25810.
 Every kernel: 0 bytes spill stores, 0 bytes spill loads.
 
 kernel                  regs  stack spill_st spill_ld    smem
-v0                        40      0        0        0        
-v0                        39      0        0        0        
-fused_kernel              21      0        0        0        
+v0                        40      0        0        0
+v0                        39      0        0        0
+fused_kernel              21      0        0        0
 tiled_kernel              96     64        0        0   41088
 online_kernel             96     64        0        0   41152
 vec_kernel               125     64        0        0   43456
