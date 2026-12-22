@@ -1,0 +1,771 @@
+env:
+  python: 3.12.3
+  platform: Linux-6.5.0-44-generic-x86_64-with-glibc2.39
+  hostname: e1df711ecb4f
+  container_image: unknown
+  ncu_available: unverified
+  torch: 2.8.0+cu128
+  cuda_runtime: '12.8'
+  gpu_name: NVIDIA GeForce RTX 4090
+  compute_capability: '8.9'
+  vram_total_gb: 25.26
+  multiprocessors: 128
+  driver: 570.195.03
+config:
+  route: a
+  rung: attn_v6-correctness
+  seed: 0
+  stack: none
+  extra:
+    skipped_shapes:
+    - b1_h4_s128_d64_full_bf16
+    - b1_h4_s128_d64_causal_bf16
+    - b1_h4_s128_d128_full_bf16
+    - b1_h4_s128_d128_causal_bf16
+    - b1_h4_s512_d64_full_bf16
+    - b1_h4_s512_d64_causal_bf16
+    - b1_h4_s512_d128_full_bf16
+    - b1_h4_s512_d128_causal_bf16
+    - b1_h4_s1024_d64_full_bf16
+    - b1_h4_s1024_d64_causal_bf16
+    - b1_h4_s1024_d128_full_bf16
+    - b1_h4_s1024_d128_causal_bf16
+    - b1_h2_s130_d8_full_fp16
+metrics:
+  checked: 30
+  failures: 0
+  results:
+  - version: attn_v6
+    shape: b1_h4_s128_d64_full_fp16
+    tag: ''
+    error:
+      max_abs: 0.00024112534691100862
+      mean_abs: 1.9503783826115216e-05
+      rel_frobenius: 0.00020960453451862975
+    sdpa_error:
+      max_abs: 0.0002971101664720477
+      mean_abs: 2.920973340436631e-05
+      rel_frobenius: 0.000276700570217557
+    noise_floor:
+      max_abs: 4.1842772702249675e-07
+      mean_abs: 3.315167091897569e-08
+      rel_frobenius: 3.3078571891633246e-07
+    tolerance:
+      passed: true
+      ratio: 0.8115688189811365
+      k: 2.0
+      err_ours: 0.00024112534691100862
+      err_sdpa: 0.0002971101664720477
+      err_noise_floor: 4.1842772702249675e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s128_d64_causal_fp16
+    tag: ''
+    error:
+      max_abs: 0.0004868355787690515
+      mean_abs: 3.250578785162125e-05
+      rel_frobenius: 0.00019402022856353145
+    sdpa_error:
+      max_abs: 0.000592149030561151
+      mean_abs: 4.4591473664445334e-05
+      rel_frobenius: 0.00023432178315510235
+    noise_floor:
+      max_abs: 7.095754173125357e-07
+      mean_abs: 3.917128140790289e-08
+      rel_frobenius: 2.0469191853395635e-07
+    tolerance:
+      passed: true
+      ratio: 0.8221504277524544
+      k: 2.0
+      err_ours: 0.0004868355787690515
+      err_sdpa: 0.000592149030561151
+      err_noise_floor: 7.095754173125357e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s128_d128_full_fp16
+    tag: ''
+    error:
+      max_abs: 0.0002432951860198429
+      mean_abs: 1.961964070519886e-05
+      rel_frobenius: 0.00020723660426859026
+    sdpa_error:
+      max_abs: 0.0002843184518440678
+      mean_abs: 2.815340138501547e-05
+      rel_frobenius: 0.0002634015110039346
+    noise_floor:
+      max_abs: 6.843887266488879e-07
+      mean_abs: 4.110981524591625e-08
+      rel_frobenius: 4.0283972356931093e-07
+    tolerance:
+      passed: true
+      ratio: 0.855713670505199
+      k: 2.0
+      err_ours: 0.0002432951860198429
+      err_sdpa: 0.0002843184518440678
+      err_noise_floor: 6.843887266488879e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s128_d128_causal_fp16
+    tag: ''
+    error:
+      max_abs: 0.0009298852485897235
+      mean_abs: 3.249437093132933e-05
+      rel_frobenius: 0.0001966648250866742
+    sdpa_error:
+      max_abs: 0.0009298852485897235
+      mean_abs: 4.4551124464968274e-05
+      rel_frobenius: 0.00023797835466520215
+    noise_floor:
+      max_abs: 8.471472334736774e-07
+      mean_abs: 5.0467116231187414e-08
+      rel_frobenius: 2.644661629342089e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0009298852485897235
+      err_sdpa: 0.0009298852485897235
+      err_noise_floor: 8.471472334736774e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s512_d64_full_fp16
+    tag: ''
+    error:
+      max_abs: 0.00012168164155718086
+      mean_abs: 1.0439721777032866e-05
+      rel_frobenius: 0.00020684179207629218
+    sdpa_error:
+      max_abs: 0.00015520720512918196
+      mean_abs: 1.5443638766883152e-05
+      rel_frobenius: 0.0002699952987542657
+    noise_floor:
+      max_abs: 3.794173981108706e-07
+      mean_abs: 2.615013269599382e-08
+      rel_frobenius: 4.783162269229426e-07
+    tolerance:
+      passed: true
+      ratio: 0.7839947987975358
+      k: 2.0
+      err_ours: 0.00012168164155718086
+      err_sdpa: 0.00015520720512918196
+      err_noise_floor: 3.794173981108706e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s512_d64_causal_fp16
+    tag: ''
+    error:
+      max_abs: 0.000692610732056842
+      mean_abs: 1.853060362702266e-05
+      rel_frobenius: 0.00019938898050983725
+    sdpa_error:
+      max_abs: 0.000692610732056842
+      mean_abs: 2.6420017588567173e-05
+      rel_frobenius: 0.0002471589363612612
+    noise_floor:
+      max_abs: 7.908153840663346e-07
+      mean_abs: 3.079680210500827e-08
+      rel_frobenius: 2.646348975206046e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.000692610732056842
+      err_sdpa: 0.000692610732056842
+      err_noise_floor: 7.908153840663346e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s512_d128_full_fp16
+    tag: ''
+    error:
+      max_abs: 0.00012137890072433377
+      mean_abs: 1.0075064577316118e-05
+      rel_frobenius: 0.00020734057975485166
+    sdpa_error:
+      max_abs: 0.0001400193327780186
+      mean_abs: 1.4811569324809033e-05
+      rel_frobenius: 0.000269322982184743
+    noise_floor:
+      max_abs: 6.107714805025921e-07
+      mean_abs: 3.001095414784911e-08
+      rel_frobenius: 5.613009198409953e-07
+    tolerance:
+      passed: true
+      ratio: 0.8668724405133635
+      k: 2.0
+      err_ours: 0.00012137890072433377
+      err_sdpa: 0.0001400193327780186
+      err_noise_floor: 6.107714805025921e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s512_d128_causal_fp16
+    tag: ''
+    error:
+      max_abs: 0.0009756656066293168
+      mean_abs: 1.847084904904781e-05
+      rel_frobenius: 0.00020071634814102668
+    sdpa_error:
+      max_abs: 0.000979962017694458
+      mean_abs: 2.615384233914993e-05
+      rel_frobenius: 0.0002462233704421824
+    noise_floor:
+      max_abs: 7.528226895203716e-07
+      mean_abs: 3.852668052371608e-08
+      rel_frobenius: 3.360031796543868e-07
+    tolerance:
+      passed: true
+      ratio: 0.9956157371535183
+      k: 2.0
+      err_ours: 0.0009756656066293168
+      err_sdpa: 0.000979962017694458
+      err_noise_floor: 7.528226895203716e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s1024_d64_full_fp16
+    tag: ''
+    error:
+      max_abs: 0.00012155677390024433
+      mean_abs: 7.129275553876833e-06
+      rel_frobenius: 0.00020740569360820616
+    sdpa_error:
+      max_abs: 0.00012433094500580166
+      mean_abs: 1.0752458992278773e-05
+      rel_frobenius: 0.00027533006529625203
+    noise_floor:
+      max_abs: 3.7656198026425614e-07
+      mean_abs: 2.3827124356139574e-08
+      rel_frobenius: 6.464054819084681e-07
+    tolerance:
+      passed: true
+      ratio: 0.9776872032507443
+      k: 2.0
+      err_ours: 0.00012155677390024433
+      err_sdpa: 0.00012433094500580166
+      err_noise_floor: 3.7656198026425614e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s1024_d64_causal_fp16
+    tag: ''
+    error:
+      max_abs: 0.0009602651133517881
+      mean_abs: 1.3500471926219945e-05
+      rel_frobenius: 0.00020261303186797116
+    sdpa_error:
+      max_abs: 0.0009602651133517881
+      mean_abs: 1.9625486721339047e-05
+      rel_frobenius: 0.0002527525881277812
+    noise_floor:
+      max_abs: 7.633182415034412e-07
+      mean_abs: 2.7942124711384114e-08
+      rel_frobenius: 3.2118844734221826e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0009602651133517881
+      err_sdpa: 0.0009602651133517881
+      err_noise_floor: 7.633182415034412e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s1024_d128_full_fp16
+    tag: ''
+    error:
+      max_abs: 0.0001146039683819211
+      mean_abs: 7.166541462335946e-06
+      rel_frobenius: 0.0002072145036195358
+    sdpa_error:
+      max_abs: 0.0001146039683819211
+      mean_abs: 1.0648548315766587e-05
+      rel_frobenius: 0.0002722186466341641
+    noise_floor:
+      max_abs: 5.996503885663529e-07
+      mean_abs: 2.6205108797584782e-08
+      rel_frobenius: 6.980808960860509e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0001146039683819211
+      err_sdpa: 0.0001146039683819211
+      err_noise_floor: 5.996503885663529e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h4_s1024_d128_causal_fp16
+    tag: ''
+    error:
+      max_abs: 0.0008814125547154106
+      mean_abs: 1.3352448159599936e-05
+      rel_frobenius: 0.00020257849236317513
+    sdpa_error:
+      max_abs: 0.0008814125547154106
+      mean_abs: 1.925779138670024e-05
+      rel_frobenius: 0.000250785192566206
+    noise_floor:
+      max_abs: 9.504720810404876e-07
+      mean_abs: 3.3067137249281216e-08
+      rel_frobenius: 3.848745730358605e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0008814125547154106
+      err_sdpa: 0.0008814125547154106
+      err_noise_floor: 9.504720810404876e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s1_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    sdpa_error:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    noise_floor:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    tolerance:
+      passed: true
+      ratio: 0.0
+      k: 2.0
+      err_ours: 0.0
+      err_sdpa: 0.0
+      err_noise_floor: 0.0
+      reason: baseline exact, compared against noise floor
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s1_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    sdpa_error:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    noise_floor:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    tolerance:
+      passed: true
+      ratio: 0.0
+      k: 2.0
+      err_ours: 0.0
+      err_sdpa: 0.0
+      err_noise_floor: 0.0
+      reason: baseline exact, compared against noise floor
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s7_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0009687965891829187
+      mean_abs: 7.015046972181313e-05
+      rel_frobenius: 0.00016677569898564004
+    sdpa_error:
+      max_abs: 0.0009687965891829187
+      mean_abs: 8.591799301076712e-05
+      rel_frobenius: 0.00019052133484831656
+    noise_floor:
+      max_abs: 3.100278976875259e-07
+      mean_abs: 3.450618555254926e-08
+      rel_frobenius: 8.176012789315104e-08
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0009687965891829187
+      err_sdpa: 0.0009687965891829187
+      err_noise_floor: 3.100278976875259e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s7_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.00046842318948003836
+      mean_abs: 7.67762428729394e-05
+      rel_frobenius: 0.0002005106412755941
+    sdpa_error:
+      max_abs: 0.0006245540918337067
+      mean_abs: 9.11565567131256e-05
+      rel_frobenius: 0.00022548399731010297
+    noise_floor:
+      max_abs: 3.244074546771003e-07
+      mean_abs: 4.3168538051983126e-08
+      rel_frobenius: 1.1241729021199224e-07
+    tolerance:
+      passed: true
+      ratio: 0.7500122016729344
+      k: 2.0
+      err_ours: 0.00046842318948003836
+      err_sdpa: 0.0006245540918337067
+      err_noise_floor: 3.244074546771003e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s63_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.00048296062811648
+      mean_abs: 4.1663280471891904e-05
+      rel_frobenius: 0.00019497532286994867
+    sdpa_error:
+      max_abs: 0.0005253743139950195
+      mean_abs: 5.60451112427194e-05
+      rel_frobenius: 0.00023491338368133343
+    noise_floor:
+      max_abs: 6.815060571430109e-07
+      mean_abs: 4.150283656685341e-08
+      rel_frobenius: 1.784026770421573e-07
+    tolerance:
+      passed: true
+      ratio: 0.9192695859909481
+      k: 2.0
+      err_ours: 0.00048296062811648
+      err_sdpa: 0.0005253743139950195
+      err_noise_floor: 6.815060571430109e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s63_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.00024399352802406682
+      mean_abs: 2.715931080424806e-05
+      rel_frobenius: 0.0002078112663500695
+    sdpa_error:
+      max_abs: 0.00038705243400405376
+      mean_abs: 3.876204397552611e-05
+      rel_frobenius: 0.0002626568208585063
+    noise_floor:
+      max_abs: 4.131872256285529e-07
+      mean_abs: 3.709527965663544e-08
+      rel_frobenius: 2.648750891625195e-07
+    tolerance:
+      passed: true
+      ratio: 0.6303888222584111
+      k: 2.0
+      err_ours: 0.00024399352802406682
+      err_sdpa: 0.00038705243400405376
+      err_noise_floor: 4.131872256285529e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s65_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0004882958821963435
+      mean_abs: 4.128142075125289e-05
+      rel_frobenius: 0.00019114797826447576
+    sdpa_error:
+      max_abs: 0.0005775443502176181
+      mean_abs: 5.511270564148644e-05
+      rel_frobenius: 0.00022723959404838168
+    noise_floor:
+      max_abs: 7.678888547246743e-07
+      mean_abs: 4.0557362101808013e-08
+      rel_frobenius: 1.7816845964162556e-07
+    tolerance:
+      passed: true
+      ratio: 0.8454690657303705
+      k: 2.0
+      err_ours: 0.0004882958821963435
+      err_sdpa: 0.0005775443502176181
+      err_noise_floor: 7.678888547246743e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s65_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.00024390219824288462
+      mean_abs: 2.711775672608182e-05
+      rel_frobenius: 0.00020379598609049303
+    sdpa_error:
+      max_abs: 0.0002924068082426068
+      mean_abs: 3.872611309448473e-05
+      rel_frobenius: 0.0002596717992956191
+    noise_floor:
+      max_abs: 3.90844488606934e-07
+      mean_abs: 3.7818817251823e-08
+      rel_frobenius: 2.656975926359695e-07
+    tolerance:
+      passed: true
+      ratio: 0.8341194232403836
+      k: 2.0
+      err_ours: 0.00024390219824288462
+      err_sdpa: 0.0002924068082426068
+      err_noise_floor: 3.90844488606934e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s127_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0008198959501557468
+      mean_abs: 3.3042112529393816e-05
+      rel_frobenius: 0.00020275166835399773
+    sdpa_error:
+      max_abs: 0.0008198959501557468
+      mean_abs: 4.4965882214290784e-05
+      rel_frobenius: 0.00023938129877985856
+    noise_floor:
+      max_abs: 4.69530982427635e-07
+      mean_abs: 3.7860238375467874e-08
+      rel_frobenius: 1.8992672408189004e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0008198959501557468
+      err_sdpa: 0.0008198959501557468
+      err_noise_floor: 4.69530982427635e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s127_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0004205978313933656
+      mean_abs: 2.0107845429613848e-05
+      rel_frobenius: 0.00021415841600947895
+    sdpa_error:
+      max_abs: 0.0004205978313933656
+      mean_abs: 2.919299195523005e-05
+      rel_frobenius: 0.0002715433641121191
+    noise_floor:
+      max_abs: 6.6723175407013e-07
+      mean_abs: 3.270967887433969e-08
+      rel_frobenius: 3.129535190531608e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0004205978313933656
+      err_sdpa: 0.0004205978313933656
+      err_noise_floor: 6.6723175407013e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s1000_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0008487157160956826
+      mean_abs: 1.3717121555625494e-05
+      rel_frobenius: 0.0002004751059353369
+    sdpa_error:
+      max_abs: 0.0008487157160956826
+      mean_abs: 1.974356123956509e-05
+      rel_frobenius: 0.0002478539802400718
+    noise_floor:
+      max_abs: 4.867033104871687e-07
+      mean_abs: 2.8067461063746827e-08
+      rel_frobenius: 3.1028542882222875e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0008487157160956826
+      err_sdpa: 0.0008487157160956826
+      err_noise_floor: 4.867033104871687e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s1000_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0001126703801446749
+      mean_abs: 7.315828727705322e-06
+      rel_frobenius: 0.00020808423654979745
+    sdpa_error:
+      max_abs: 0.0001126703801446749
+      mean_abs: 1.0988728538185978e-05
+      rel_frobenius: 0.0002745824353384135
+    noise_floor:
+      max_abs: 4.1971182301869803e-07
+      mean_abs: 2.4081319935587494e-08
+      rel_frobenius: 6.376695657062942e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.0001126703801446749
+      err_sdpa: 0.0001126703801446749
+      err_noise_floor: 4.1971182301869803e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s4095_d64_causal_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 0.0005608228738456233
+      mean_abs: 6.841870834688036e-06
+      rel_frobenius: 0.00020164250066650706
+    sdpa_error:
+      max_abs: 0.0006875236849646083
+      mean_abs: 1.0385161855637598e-05
+      rel_frobenius: 0.00025947839710934595
+    noise_floor:
+      max_abs: 5.315189138266341e-07
+      mean_abs: 2.3367564246202585e-08
+      rel_frobenius: 4.911553947607139e-07
+    tolerance:
+      passed: true
+      ratio: 0.8157142599014504
+      k: 2.0
+      err_ours: 0.0005608228738456233
+      err_sdpa: 0.0006875236849646083
+      err_noise_floor: 5.315189138266341e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s4095_d64_full_fp16
+    tag: ragged_seq
+    error:
+      max_abs: 5.7850682140259124e-05
+      mean_abs: 3.548847104252837e-06
+      rel_frobenius: 0.00020729772635336038
+    sdpa_error:
+      max_abs: 6.421963035974088e-05
+      mean_abs: 5.559233975325566e-06
+      rel_frobenius: 0.0002840404144939263
+    noise_floor:
+      max_abs: 4.094333332371747e-07
+      mean_abs: 2.139614554716103e-08
+      rel_frobenius: 1.1846661995434675e-06
+    tolerance:
+      passed: true
+      ratio: 0.900825523538447
+      k: 2.0
+      err_ours: 5.7850682140259124e-05
+      err_sdpa: 6.421963035974088e-05
+      err_noise_floor: 4.094333332371747e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h1_s1_d64_causal_fp16
+    tag: single_token
+    error:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    sdpa_error:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    noise_floor:
+      max_abs: 0.0
+      mean_abs: 0.0
+      rel_frobenius: 0.0
+    tolerance:
+      passed: true
+      ratio: 0.0
+      k: 2.0
+      err_ours: 0.0
+      err_sdpa: 0.0
+      err_noise_floor: 0.0
+      reason: baseline exact, compared against noise floor
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s130_d128_full_fp16
+    tag: max_head_dim
+    error:
+      max_abs: 0.00023491683819920617
+      mean_abs: 1.893745493754794e-05
+      rel_frobenius: 0.0002088614061151146
+    sdpa_error:
+      max_abs: 0.00025997317237569373
+      mean_abs: 2.8311673689221326e-05
+      rel_frobenius: 0.00027462326517324707
+    noise_floor:
+      max_abs: 7.022872475781483e-07
+      mean_abs: 3.9632887713846005e-08
+      rel_frobenius: 3.99867492826638e-07
+    tolerance:
+      passed: true
+      ratio: 0.9036195390950646
+      k: 2.0
+      err_ours: 0.00023491683819920617
+      err_sdpa: 0.00025997317237569373
+      err_noise_floor: 7.022872475781483e-07
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s256_d64_full_fp16
+    tag: large_magnitude
+    error:
+      max_abs: 0.061363573783580705
+      mean_abs: 0.000132912723337933
+      rel_frobenius: 3.212213808542669e-05
+    sdpa_error:
+      max_abs: 0.061363573783580705
+      mean_abs: 0.0001329117920153584
+      rel_frobenius: 3.212213759978703e-05
+    noise_floor:
+      max_abs: 0.0007717891505616414
+      mean_abs: 1.655199202886434e-06
+      rel_frobenius: 4.510882193999797e-07
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.061363573783580705
+      err_sdpa: 0.061363573783580705
+      err_noise_floor: 0.0007717891505616414
+      reason: within k times the SDPA error
+    passed: true
+  - version: attn_v6
+    shape: b1_h2_s256_d64_causal_fp16
+    tag: large_magnitude
+    error:
+      max_abs: 0.04842076605629586
+      mean_abs: 6.61167434107324e-05
+      rel_frobenius: 1.8904780281352772e-05
+    sdpa_error:
+      max_abs: 0.04842076605629586
+      mean_abs: 6.70714222596909e-05
+      rel_frobenius: 1.913171730175763e-05
+    noise_floor:
+      max_abs: 0.07499130178794644
+      mean_abs: 4.358111666015072e-05
+      rel_frobenius: 2.4631423827943127e-05
+    tolerance:
+      passed: true
+      ratio: 1.0
+      k: 2.0
+      err_ours: 0.04842076605629586
+      err_sdpa: 0.04842076605629586
+      err_noise_floor: 0.07499130178794644
+      reason: within k times the SDPA error
+    passed: true
+provenance:
+  git_sha: eb25810
+  git_dirty: true
+  argv:
+  - inference/a0_kernel_ladder.py
+  - --mode
+  - correctness
+  - --tag
+  - c3preflight
+  started_utc: '2026-08-25T02:51:22Z'
+  finished_utc: '2026-08-25T02:51:22Z'
+status:
+  state: ok
+  reasons: []

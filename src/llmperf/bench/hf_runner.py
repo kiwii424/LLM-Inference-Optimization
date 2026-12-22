@@ -145,8 +145,45 @@ def generate_text(model, tokenizer, prompt: str, max_new_tokens: int = 5,
     return tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
 
 
+def kv_cache_bytes(past) -> int:
+    """Sum the key and value tensor bytes in a transformers cache.
+
+    The allocation delta across a prefill is not the KV cache: the output
+    logits over the full vocabulary dwarf it. Measuring the cache tensors
+    isolates the quantity the analytic formula predicts.
+    """
+    total = 0
+    layers = getattr(past, "layers", None)
+    if layers is not None:
+        for layer in layers:
+            for name in ("keys", "values"):
+                t = getattr(layer, name, None)
+                if t is not None:
+                    total += t.numel() * t.element_size()
+        return total
+    key_cache = getattr(past, "key_cache", None)
+    value_cache = getattr(past, "value_cache", None)
+    if key_cache is not None and value_cache is not None:
+        for t in list(key_cache) + list(value_cache):
+            if t is not None:
+                total += t.numel() * t.element_size()
+        return total
+    try:
+        for layer in past:
+            for t in layer:
+                if t is not None:
+                    total += t.numel() * t.element_size()
+    except TypeError:
+        pass
+    return total
+
+
 def measure_kv_growth(model, tokenizer, prompt: str, device: str = "cuda") -> dict:
-    """Allocated memory before and after a prefill, for predicted vs measured."""
+    """KV cache size after a prefill, measured from the cache tensors.
+
+    prefill_alloc_delta_bytes keeps the raw allocation delta alongside it,
+    which runs far higher because the full-vocabulary logits dominate.
+    """
     import torch
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats(device)
@@ -157,16 +194,20 @@ def measure_kv_growth(model, tokenizer, prompt: str, device: str = "cuda") -> di
         out = model(**inputs, use_cache=True)
     after = torch.cuda.memory_allocated(device)
 
+    past = getattr(out, "past_key_values", None)
     cache_len = 0
-    if getattr(out, "past_key_values", None) is not None:
+    measured = 0
+    if past is not None:
+        measured = kv_cache_bytes(past)
         try:
-            cache_len = out.past_key_values.get_seq_length()
+            cache_len = past.get_seq_length()
         except AttributeError:
             cache_len = int(inputs["input_ids"].shape[1])
     return {
         "prompt_tokens": int(inputs["input_ids"].shape[1]),
         "cache_len": int(cache_len),
-        "measured_bytes": int(after - before),
+        "measured_bytes": int(measured),
+        "prefill_alloc_delta_bytes": int(after - before),
         "allocated_before": int(before),
         "allocated_after": int(after),
     }

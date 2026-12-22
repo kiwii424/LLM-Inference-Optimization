@@ -1,0 +1,78 @@
+env:
+  python: 3.12.3
+  platform: Linux-6.8.0-100-generic-x86_64-with-glibc2.39
+  hostname: 9d04d7716e30
+  container_image: unknown
+  ncu_available: unverified
+  torch: 2.13.0+cu130
+  cuda_runtime: '13.0'
+  gpu_name: NVIDIA A100-SXM4-80GB
+  compute_capability: '8.0'
+  vram_total_gb: 85.09
+  multiprocessors: 108
+  driver: 580.126.16
+  clocks_before:
+    sm_clock_mhz: 1155.0
+    mem_clock_mhz: 1593.0
+    temperature_c: 34.0
+    power_w: 86.21
+    utilization_pct: 0.0
+    memory_used_mb: 69305.0
+    memory_total_mb: 81920.0
+  clocks_after:
+    sm_clock_mhz: 1410.0
+    mem_clock_mhz: 1593.0
+    temperature_c: 39.0
+    power_w: 176.29
+    utilization_pct: 81.0
+    memory_used_mb: 69305.0
+    memory_total_mb: 81920.0
+  thermally_suspect: false
+  thermal_reasons: []
+config:
+  route: b
+  rung: r6_specdec
+  stack: vllm
+  model: unsloth/Llama-3.2-3B-Instruct
+  batch_size: 1
+  max_new_tokens: 128
+  seed: 0
+  extra:
+    draft_model: unsloth/Llama-3.2-1B-Instruct
+    num_speculative_tokens: 8
+metrics:
+  requests: 1
+  batch_size: 1
+  prompt_tokens_total: 25
+  generated_tokens_total: 128
+  wall_seconds: 1.3167998408898711
+  throughput_tokens_per_s: 97.20535803945705
+  mean_request_latency_s: 1.3167998408898711
+  tokens_per_request: 128
+  timing_note: vllm offline batch exposes no per-request metrics; wall-clock throughput
+    only
+  vram_peak_allocated_gib: 0.0
+  vram_peak_reserved_gib: 0.0
+provenance:
+  git_sha: eb25810
+  git_dirty: true
+  argv:
+  - inference/b2_vllm.py
+  - --mode
+  - specdec
+  - --target-model
+  - unsloth/Llama-3.2-3B-Instruct
+  - --draft-model
+  - unsloth/Llama-3.2-1B-Instruct
+  - --model
+  - unsloth/Llama-3.2-3B-Instruct
+  - --concurrencies
+  - '1'
+  - '4'
+  - '16'
+  - --results-root
+  - results
+  started_utc: '2026-10-04T14:03:10Z'
+  finished_utc: '2026-10-04T14:03:10Z'
+status:
+  state: ok

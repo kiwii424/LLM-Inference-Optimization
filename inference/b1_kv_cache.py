@@ -43,6 +43,7 @@ def measure_lengths(model, tokenizer, cfg, lengths: list) -> list:
             "predicted_bytes": predicted,
             "measured_bytes": measured["measured_bytes"],
             "ratio": measured["measured_bytes"] / predicted if predicted else 0.0,
+            "prefill_alloc_delta_bytes": measured["prefill_alloc_delta_bytes"],
         })
     return rows
 

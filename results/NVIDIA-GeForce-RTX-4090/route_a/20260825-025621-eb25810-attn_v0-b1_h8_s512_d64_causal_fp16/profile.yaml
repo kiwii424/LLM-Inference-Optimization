@@ -1,0 +1,77 @@
+env:
+  python: 3.12.3
+  platform: Linux-6.5.0-44-generic-x86_64-with-glibc2.39
+  hostname: e1df711ecb4f
+  container_image: unknown
+  ncu_available: unverified
+  torch: 2.8.0+cu128
+  cuda_runtime: '12.8'
+  gpu_name: NVIDIA GeForce RTX 4090
+  compute_capability: '8.9'
+  vram_total_gb: 25.26
+  multiprocessors: 128
+  driver: 570.195.03
+  clocks_before:
+    sm_clock_mhz: 2760.0
+    mem_clock_mhz: 10251.0
+    temperature_c: 59.0
+    power_w: 141.58
+    utilization_pct: 0.0
+    memory_used_mb: 608.0
+    memory_total_mb: 24564.0
+  clocks_after:
+    sm_clock_mhz: 2760.0
+    mem_clock_mhz: 10251.0
+    temperature_c: 66.0
+    power_w: 195.62
+    utilization_pct: 98.0
+    memory_used_mb: 608.0
+    memory_total_mb: 24564.0
+  thermally_suspect: false
+  thermal_reasons: []
+config:
+  route: a
+  rung: attn_v0
+  seed: 0
+  stack: none
+  shape:
+    batch: 1
+    heads: 8
+    seq_len: 512
+    head_dim: 64
+    causal: true
+    dtype: fp16
+    tag: ''
+metrics:
+  trials: 3374
+  warmup: 25
+  min_ms: 0.5867519974708557
+  p50_ms: 0.5928959846496582
+  p90_ms: 0.5949440002441406
+  p99_ms: 0.596992015838623
+  max_ms: 0.6000639796257019
+  mean_ms: 0.5929269812731751
+  stddev_ms: 0.0018436601692930332
+  tflops: 0.45275303417448226
+  gbytes_per_s: 3.5371330794881426
+  vram_peak_gib: 0.134765625
+  gap_to_sdpa:
+    ours_p50_ms: 0.5928959846496582
+    reference_p50_ms: 0.015231999568641186
+    slower_by_pct: 3792.4369842438828
+    fraction_of_reference: 0.025690846224303177
+provenance:
+  git_sha: eb25810
+  git_dirty: true
+  argv:
+  - inference/a0_kernel_ladder.py
+  - --mode
+  - timing
+  - --compare-sdpa
+  - --tag
+  - c4ladder
+  started_utc: '2026-08-25T02:56:21Z'
+  raw_trials_sha256: 42fc4a270faa14d6362eb42d602cf218d9539e67a7d297839d9bda8b69668405
+  finished_utc: '2026-08-25T02:56:21Z'
+status:
+  state: ok

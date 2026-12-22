@@ -1,0 +1,77 @@
+env:
+  python: 3.12.3
+  platform: Linux-6.8.0-100-generic-x86_64-with-glibc2.39
+  hostname: 9d04d7716e30
+  container_image: unknown
+  ncu_available: unverified
+  torch: 2.8.0+cu128
+  cuda_runtime: '12.8'
+  gpu_name: NVIDIA A100-SXM4-80GB
+  compute_capability: '8.0'
+  vram_total_gb: 85.09
+  multiprocessors: 108
+  driver: 580.126.16
+  clocks_before:
+    sm_clock_mhz: 1155.0
+    mem_clock_mhz: 1593.0
+    temperature_c: 33.0
+    power_w: 88.55
+    utilization_pct: 15.0
+    memory_used_mb: 2909.0
+    memory_total_mb: 81920.0
+  clocks_after:
+    sm_clock_mhz: 1170.0
+    mem_clock_mhz: 1593.0
+    temperature_c: 34.0
+    power_w: 111.8
+    utilization_pct: 40.0
+    memory_used_mb: 2909.0
+    memory_total_mb: 81920.0
+  thermally_suspect: false
+  thermal_reasons: []
+config:
+  route: b
+  rung: r0_baseline
+  stack: hf
+  model: unsloth/Llama-3.2-1B-Instruct
+  quantization: bf16
+  batch_size: 1
+  max_new_tokens: 128
+  seed: 0
+  extra:
+    attn_implementation: eager
+    requests: 10
+metrics:
+  requests: 10
+  batch_size: 1
+  generated_tokens_total: 1280
+  ttft_p50_ms: 18.54405365884304
+  ttft_p99_ms: 31.1724875215441
+  decode_tokens_per_s_p50: 67.18856775486177
+  decode_tokens_per_s_mean: 67.08667993153153
+  throughput_tokens_per_s: 651.9086364244007
+  itl_p50_ms: 14.799893833696842
+  itl_p90_ms: 15.09061111137271
+  itl_p99_ms: 17.897028792649476
+  vram_peak_allocated_gib: 2.318169593811035
+  vram_peak_reserved_gib: 2.333984375
+provenance:
+  git_sha: eb25810
+  git_dirty: true
+  argv:
+  - inference/b0_hf_baseline.py
+  - --model
+  - unsloth/Llama-3.2-1B-Instruct
+  - --quantizations
+  - bf16
+  - int8
+  - nf4
+  - --attn-impls
+  - sdpa
+  - eager
+  - --results-root
+  - results
+  started_utc: '2026-10-04T13:07:33Z'
+  finished_utc: '2026-10-04T13:07:33Z'
+status:
+  state: ok

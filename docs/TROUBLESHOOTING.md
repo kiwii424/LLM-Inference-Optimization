@@ -2,6 +2,20 @@
 
 Problems hit during this project and how they were fixed. Newest first. Entry format: Symptom / Cause / Fix / Evidence.
 
+## Per-trial timing dumps blow up to 440 MB
+
+- Symptom: after the Route A timing run, results/ was 427 MB although the profile.yaml files total 1.3 MB. A single small shape produced a 6 MB raw_trials.json.
+- Cause: the timing loop runs for at least 2 seconds per shape. A small shape times sub-microsecond, so 2 seconds records hundreds of thousands of samples, and each version re-times SDPA on the same shape.
+- Fix: results/**/raw_trials.json is gitignored. profile.yaml keeps the percentiles and the raw_trials_sha256, which is the committed evidence; the raw dumps stay on disk for audit. A follow-up is to cap the stored sample count in the harness so the dumps stay small.
+- Evidence: raw_trials totals 443 MB across 688 files against 1.26 MB of profile.yaml; the biggest raw_trials.json is a sub-microsecond SDPA shape at about 6 MB.
+
+## nvcc is installed but not on PATH on the RunPod pytorch image
+
+- Symptom: `nvcc --version` reports command not found on the pod, so `python setup.py build_ext` cannot compile the extension, even though torch reports CUDA 12.8 available.
+- Cause: the runpod/pytorch:...-cu1281 image ships the full toolkit under /usr/local/cuda but only puts the CUDA runtime on the default PATH, not the compiler.
+- Fix: export CUDA_HOME=/usr/local/cuda and prepend /usr/local/cuda/bin to PATH before building. The preflight runbook writes this to /etc/profile.d so every later shell has it.
+- Evidence: /usr/local/cuda/bin/nvcc is present and reports release 12.8, V12.8.93; with it on PATH the extension builds all eight kernels and links llmperf_attn.
+
 ## yaml refuses to write torch.__version__
 
 - Symptom: the end-to-end smoke test failed at the last step with `RepresenterError: cannot represent an object, '2.11.0'` while writing a result artifact.

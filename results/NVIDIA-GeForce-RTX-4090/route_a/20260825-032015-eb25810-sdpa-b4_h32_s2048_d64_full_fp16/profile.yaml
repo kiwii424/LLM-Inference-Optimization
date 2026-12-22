@@ -1,0 +1,53 @@
+env:
+  python: 3.12.3
+  platform: Linux-6.5.0-44-generic-x86_64-with-glibc2.39
+  hostname: e1df711ecb4f
+  container_image: unknown
+  ncu_available: unverified
+  torch: 2.8.0+cu128
+  cuda_runtime: '12.8'
+  gpu_name: NVIDIA GeForce RTX 4090
+  compute_capability: '8.9'
+  vram_total_gb: 25.26
+  multiprocessors: 128
+  driver: 570.195.03
+config:
+  route: a
+  rung: sdpa
+  seed: 0
+  stack: none
+  shape:
+    batch: 4
+    heads: 32
+    seq_len: 2048
+    head_dim: 64
+    causal: false
+    dtype: fp16
+    tag: ''
+metrics:
+  trials: 2197
+  warmup: 25
+  min_ms: 0.8529919981956482
+  p50_ms: 0.907263994216919
+  p90_ms: 0.92876797914505
+  p99_ms: 0.9309132981300353
+  max_ms: 0.9328640103340149
+  mean_ms: 0.910537652037173
+  stddev_ms: 0.0157193821514444
+  tflops: 151.48727861798022
+  gbytes_per_s: 147.9367955253713
+provenance:
+  git_sha: eb25810
+  git_dirty: true
+  argv:
+  - inference/a0_kernel_ladder.py
+  - --mode
+  - timing
+  - --compare-sdpa
+  - --tag
+  - c4ladder
+  started_utc: '2026-08-25T03:20:15Z'
+  raw_trials_sha256: aeef963ec813d31470542a064cbdc86b051b5032c3d0860a003bb00c3bb2f565
+  finished_utc: '2026-08-25T03:20:15Z'
+status:
+  state: ok

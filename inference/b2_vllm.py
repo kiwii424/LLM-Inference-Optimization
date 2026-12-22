@@ -53,9 +53,9 @@ def measure_concurrency(engine, concurrency: int, rung: str, config: dict,
                         args) -> None:
     prompts = [PROMPT] * concurrency
     metrics_mod.reset_vram_stats()
-    traces, env = with_clock_samples(
-        lambda: vllm_runner.run_batch(engine, prompts, args.max_new_tokens))
-    summary = metrics_mod.summarize(traces, batch_size=concurrency)
+    summary, env = with_clock_samples(
+        lambda: vllm_runner.serving_summary(engine, prompts,
+                                            args.max_new_tokens, concurrency))
     summary.update(metrics_mod.vram_block())
     write_artifact(route="b", rung=rung, config=config, metrics=summary,
                    results_root=args.results_root, extra_env=env)

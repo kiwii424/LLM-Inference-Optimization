@@ -98,6 +98,37 @@ def run_batch(engine, prompts: list, max_new_tokens: int = 128) -> list:
     return traces_from_outputs(outputs)
 
 
+def serving_summary(engine, prompts: list, max_new_tokens: int,
+                    batch_size: int) -> dict:
+    """Wall-clock throughput for one batch.
+
+    vLLM's offline batch API exposes no per-request timeline in this release,
+    so the serving rung reports aggregate throughput and the batch wall time.
+    Every request decodes the same fixed count with EOS suppressed, so the
+    token total is batch_size times that count.
+    """
+    import time
+    outputs = []
+    start = time.perf_counter()
+    outputs = engine.generate(prompts, fixed_length_sampling(max_new_tokens))
+    wall = time.perf_counter() - start
+
+    output_tokens = [len(o.outputs[0].token_ids) for o in outputs]
+    prompt_tokens = [len(o.prompt_token_ids) for o in outputs]
+    total_output = sum(output_tokens)
+    return {
+        "requests": len(prompts),
+        "batch_size": batch_size,
+        "prompt_tokens_total": sum(prompt_tokens),
+        "generated_tokens_total": total_output,
+        "wall_seconds": wall,
+        "throughput_tokens_per_s": total_output / wall if wall > 0 else 0.0,
+        "mean_request_latency_s": wall,
+        "tokens_per_request": output_tokens[0] if output_tokens else 0,
+        "timing_note": "vllm offline batch exposes no per-request metrics; wall-clock throughput only",
+    }
+
+
 def acceptance_rate(outputs) -> dict:
     """Draft-token acceptance, when the build exposes it.
 

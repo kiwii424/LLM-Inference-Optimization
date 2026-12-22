@@ -27,4 +27,10 @@ models/
 # Raw profiler databases are large; trimmed reports ARE committed
 *.sqlite
 
+# Per-trial timing dumps: a small shape times sub-microsecond, so the 2s
+# minimum window records hundreds of thousands of samples (6 MB each, 440 MB
+# total). profile.yaml keeps the percentiles and the raw_trials_sha256, which
+# is the committed evidence; the raw dumps stay local for audit.
+results/**/raw_trials.json
+
 
