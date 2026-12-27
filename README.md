@@ -1,4 +1,4 @@
-# LLM-Inference-Optimization
+# LLM inference optimization
 
 A CUDA attention kernel written seven times, from a naive version up to a FlashAttention-style one, and a speed and accuracy logbook for Llama-3.2-1B inference.
 

@@ -31,7 +31,7 @@ Correctness first: every version passed the matrix against the fp64 reference, v
 The ladder is monotonic through v5. At b1 h8 d64 s8192, latency falls from v0 at 153.876 ms <!-- src: results/NVIDIA-GeForce-RTX-4090/route_a/20260825-025911-eb25810-attn_v0-b1_h8_s8192_d64_full_fp16/profile.yaml#metrics.p50_ms --> to v5 at 61.512 ms <!-- src: results/NVIDIA-GeForce-RTX-4090/route_a/20260825-050420-eb25810-attn_v5-b1_h8_s8192_d64_full_fp16/profile.yaml#metrics.p50_ms -->. Per rung, the geomean speedup over v0 is v2 1.17x, v3 1.78x, v4 2.10x, v5 2.65x.
 
 - **v0 naive**: three kernels, the S = QK^T matrix written to HBM and read back. The baseline.
-- **v1 fusion**: within its supported range (seq at most 512) the single-pass fusion is slower than v0, so the real gains start at v2. Fusing the passes without tiling is not the win; keeping K and V tiles in shared memory is.
+- **v1 fusion**: within its supported range (seq at most 512) the single-pass fusion is slower than v0, so the real gains start at v2. The gain comes from keeping K and V tiles in shared memory, not from fusing the passes.
 - **v2 shared-memory tiling**: 1.17x. K and V tiles stay in shared memory.
 - **v3 online softmax**: 1.78x. One pass, O(S) memory, the FlashAttention recurrence.
 - **v4 vectorized**: 2.10x. float4 loads and shared-memory padding. The v4 versus v4_nopad delta prices the bank conflicts directly, without profiler counters.
@@ -40,7 +40,7 @@ The ladder is monotonic through v5. At b1 h8 d64 s8192, latency falls from v0 at
 
 ## Route A: the gap to FlashAttention-2
 
-The target was never to win, only to state the distance and account for it. torch SDPA runs a FlashAttention or cuDNN backend with full tensor-core use; at b1 h8 d64 s8192 it is 0.906 ms <!-- src: results/NVIDIA-GeForce-RTX-4090/route_a/20260825-043926-eb25810-sdpa-b1_h8_s8192_d64_full_fp16/profile.yaml#metrics.p50_ms -->, so v5 is 67.9x slower there, and a geomean 33x across the matrix. The ladder's own deltas account for the climb to 2.65x; the remaining order of magnitude is tensor-core matmul throughput, which this ladder does not reach. v6 was the attempt to capture it and did not, which is the honest edge of the project.
+torch SDPA runs a FlashAttention or cuDNN backend with full tensor-core use; at b1 h8 d64 s8192 it is 0.906 ms <!-- src: results/NVIDIA-GeForce-RTX-4090/route_a/20260825-043926-eb25810-sdpa-b1_h8_s8192_d64_full_fp16/profile.yaml#metrics.p50_ms -->, so v5 is 67.9x slower there, and a geomean 33x across the matrix. The ladder's own deltas account for the climb to 2.65x; the remaining order of magnitude is tensor-core matmul throughput, which this ladder does not reach. v6 was the attempt to capture it and fell short.
 
 ## Route B: the quality axis
 

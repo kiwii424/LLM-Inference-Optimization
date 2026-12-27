@@ -15,6 +15,10 @@ venvs/
 .DS_Store
 
 CLAUDE.md
+AGENTS.md
+.claude/
+.codex/
+.agents/
 STATUS.md
 env/PREFLIGHT.md
 compact_note/
